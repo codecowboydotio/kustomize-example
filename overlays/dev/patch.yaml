@@ -1,0 +1,12 @@
+# overlays/dev/patch.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+spec:
+  replicas: 2 # Override replicas for dev
+  template:
+    spec:
+      containers:
+      - name: my-app-container
+        image: nginx:1.21.6 # Use a specific image version for dev
